@@ -53,21 +53,17 @@ export function AppSidebar() {
                     <NavLink
                       to={item.url}
                       className={cn(
-                        "flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200 group relative",
+                        "flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200 group",
                         "hover:bg-sidebar-accent/50 hover:scale-[1.02]",
                         isActive(item.url) 
                           ? "bg-sidebar-primary text-sidebar-primary-foreground shadow-primary" 
                           : "text-sidebar-foreground",
-                        item.isPrimary && "font-medium",
-                        // Icon mode styling
-                        state === "collapsed" && "justify-center px-2"
+                        item.isPrimary && "font-medium"
                       )}
-                      title={state === "collapsed" ? item.title : undefined}
                     >
                       <item.icon className={cn(
                         "h-5 w-5 transition-transform duration-200 group-hover:scale-110",
-                        isActive(item.url) ? "text-sidebar-primary-foreground" : "text-sidebar-foreground",
-                        state === "collapsed" && "h-6 w-6"
+                        isActive(item.url) ? "text-sidebar-primary-foreground" : "text-sidebar-foreground"
                       )} />
                       {state !== "collapsed" && (
                         <span className="text-sm font-medium">{item.title}</span>
