@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Plus, Mic, ArrowRight, Loader2 } from 'lucide-react';
+import { SidebarTrigger } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 
 export default function Home() {
@@ -37,6 +38,10 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-6 relative">
+      {/* Top-left hamburger inside content to toggle sidebar */}
+      <div className="absolute left-4 top-4 md:left-6 md:top-6">
+        <SidebarTrigger className="h-9 w-9 rounded-lg bg-secondary/60 hover:bg-secondary text-foreground" />
+      </div>
       {/* Loading Overlay */}
       {isLoading && (
         <div className="fixed inset-0 bg-background/90 backdrop-blur-sm z-50 flex items-center justify-center">
@@ -48,7 +53,7 @@ export default function Home() {
       )}
 
       {/* Hero Section */}
-      <div className="max-w-4xl mx-auto text-center space-y-8">
+      <div className="max-w-5xl mx-auto text-center space-y-8">
         {/* Headline */}
         <div className="space-y-4">
           <h1 className="text-5xl md:text-6xl font-bold tracking-tight">
@@ -62,15 +67,15 @@ export default function Home() {
           </p>
         </div>
 
-        {/* Central Chat Box */}
-        <div className="max-w-2xl mx-auto">
+        {/* Central Chat Box in a card-like box */}
+        <div className="max-w-3xl mx-auto">
           <form onSubmit={handleSubmit} className="relative">
             <div className={cn(
-              "glass rounded-full p-2 transition-all duration-300 group",
-              "hover:shadow-glass hover:scale-[1.02] ambient-spotlight",
-              "border border-border/50 hover:border-primary/30"
+              "glass rounded-2xl p-4 md:p-6 transition-all duration-300 group",
+              "hover:shadow-glass ambient-spotlight",
+              "border border-border/50"
             )}>
-              <div className="flex items-center gap-3 px-4 py-3">
+              <div className="flex items-center gap-3 px-2 md:px-4 py-2 md:py-3">
                 {/* Left Icon */}
                 <Button
                   type="button"
@@ -88,7 +93,7 @@ export default function Home() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask anything"
-                  className="flex-1 border-0 bg-transparent text-lg placeholder:text-muted-foreground/60 focus-visible:ring-0 focus-visible:ring-offset-0"
+                  className="flex-1 border-0 bg-transparent text-base md:text-lg placeholder:text-muted-foreground/60 focus-visible:ring-0 focus-visible:ring-offset-0"
                   disabled={isLoading}
                 />
 

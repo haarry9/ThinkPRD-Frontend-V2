@@ -37,6 +37,7 @@ export function Header({ showWorkspaceDropdown = false }: HeaderProps) {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="text-xl font-bold tracking-tight hover:bg-primary/10">
+                  <img src="/logo.svg" alt="Logo" className="mr-2 h-6 w-6" />
                   ThinkPRD
                   <ChevronDown className="ml-2 h-4 w-4" />
                 </Button>
@@ -55,8 +56,9 @@ export function Header({ showWorkspaceDropdown = false }: HeaderProps) {
           ) : (
             <button 
               onClick={handleLogoClick}
-              className="text-xl font-bold tracking-tight hover:text-primary transition-colors"
+              className="text-xl font-bold tracking-tight hover:text-primary transition-colors flex items-center"
             >
+              <img src="/logo.svg" alt="Logo" className="mr-2 h-6 w-6" />
               ThinkPRD
             </button>
           )}

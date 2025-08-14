@@ -16,6 +16,7 @@ export function MainLayout({ children }: MainLayoutProps) {
   // Determine if we should show the sidebar and which header variant
   const isWorkspace = location.pathname.includes('/workspace');
   const isSchema = location.pathname.includes('/schema');
+  const isHome = location.pathname === '/';
   const showSidebar = !isWorkspace && !isSchema;
   const showWorkspaceDropdown = isWorkspace || isSchema;
 
@@ -51,7 +52,7 @@ export function MainLayout({ children }: MainLayoutProps) {
               <Header showWorkspaceDropdown={showWorkspaceDropdown} />
               
               {/* Sidebar trigger for mobile when sidebar is hidden */}
-              {showSidebar && (
+              {showSidebar && !isHome && (
                 <div className="md:hidden p-4">
                   <SidebarTrigger />
                 </div>
