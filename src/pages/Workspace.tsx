@@ -51,10 +51,10 @@ export default function Workspace() {
   };
 
   return (
-    <div className="h-screen flex bg-background">
+    <div className="h-screen flex bg-background overflow-hidden">
       {/* Left Panel - Project Files & Versions */}
       <div className={cn(
-        "transition-all duration-300 border-r border-border/20 glass",
+        "transition-all duration-300 border-r border-border/20 glass flex-shrink-0",
         isLeftPanelCollapsed ? "w-0 overflow-hidden" : "w-80"
       )}>
         <div className="h-full flex flex-col">
@@ -123,7 +123,7 @@ export default function Workspace() {
       )}
 
       {/* Center Area - Main Content */}
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Banners */}
         {isStreaming && (
           <div className="bg-primary/10 border-b border-primary/20 p-3 text-center">
@@ -244,7 +244,7 @@ export default function Workspace() {
       </div>
 
       {/* Right Sidebar - Chat/Agent */}
-      <div className="w-96 border-l border-border/20 glass flex flex-col">
+      <div className="w-96 border-l border-border/20 glass flex flex-col flex-shrink-0 max-w-[24rem]">
         {/* Question Plan */}
         <div className="p-4 border-b border-border/20">
           <Card className="glass">

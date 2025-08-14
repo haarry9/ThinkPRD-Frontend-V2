@@ -39,7 +39,7 @@ export function MainLayout({ children }: MainLayoutProps) {
       <div className="relative z-10">
         <SidebarProvider
           defaultOpen={!sidebarCollapsed}
-          onOpenChange={setSidebarCollapsed}
+          onOpenChange={(open) => setSidebarCollapsed(!open)}
         >
           <div className="flex min-h-screen w-full">
             {/* Sidebar - only show on Home and Projects */}
