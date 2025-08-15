@@ -4,6 +4,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { MainLayout } from "@/components/layout/MainLayout";
+import { SessionProvider } from "@/contexts/SessionContext";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
 import Workspace from "./pages/Workspace";
@@ -13,24 +15,26 @@ import NotFound from "./pages/NotFound";
 const queryClient = new QueryClient();
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <MainLayout>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/workspace/:projectId/:chatId" element={<Workspace />} />
-            <Route path="/workspace/:projectId/:chatId/schema" element={<SchemaFullPage />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </MainLayout>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <ErrorBoundary>
+    <QueryClientProvider client={queryClient}>
+      <SessionProvider>
+        <TooltipProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<MainLayout><Home /></MainLayout>} />
+              <Route path="/projects" element={<MainLayout><Projects /></MainLayout>} />
+              <Route path="/workspace/:projectId" element={<Workspace />} />
+              <Route path="/workspace/:projectId/:chatId" element={<Workspace />} />
+              <Route path="/schema" element={<SchemaFullPage />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </BrowserRouter>
+          <Toaster />
+          <Sonner />
+        </TooltipProvider>
+      </SessionProvider>
+    </QueryClientProvider>
+  </ErrorBoundary>
 );
 
 export default App;

@@ -10,12 +10,14 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { ChevronDown, Home, MessageSquare } from 'lucide-react';
+import { Logo3DFallback } from '@/components/ui/Logo3D';
 
 interface HeaderProps {
   showWorkspaceDropdown?: boolean;
+  sidebarCollapsed?: boolean;
 }
 
-export function Header({ showWorkspaceDropdown = false }: HeaderProps) {
+export function Header({ showWorkspaceDropdown = false, sidebarCollapsed = false }: HeaderProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const [user] = useState({ firstName: 'John', lastName: 'Doe', email: 'john@example.com' });
@@ -30,14 +32,17 @@ export function Header({ showWorkspaceDropdown = false }: HeaderProps) {
 
   return (
     <header className="h-16 glass border-b border-border/20 backdrop-blur-xl">
-      <div className="container mx-auto h-full flex items-center justify-between px-6">
+      <div
+        className="w-full h-full flex items-center justify-between px-4 md:px-6"
+        style={{ marginLeft: sidebarCollapsed ? 'calc(var(--sidebar-width-icon) * -1)' : undefined }}
+      >
         {/* Logo / Brand */}
-        <div className="flex items-center">
+        <div className={`flex items-center ${sidebarCollapsed ? 'pl-2' : ''}`}>
           {showWorkspaceDropdown ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="text-xl font-bold tracking-tight hover:bg-primary/10">
-                  <img src="/logo.svg" alt="Logo" className="mr-2 h-6 w-6" />
+                  <Logo3DFallback size={24} className="mr-2" />
                   ThinkPRD
                   <ChevronDown className="ml-2 h-4 w-4" />
                 </Button>
@@ -58,7 +63,7 @@ export function Header({ showWorkspaceDropdown = false }: HeaderProps) {
               onClick={handleLogoClick}
               className="text-xl font-bold tracking-tight hover:text-primary transition-colors flex items-center"
             >
-              <img src="/logo.svg" alt="Logo" className="mr-2 h-6 w-6" />
+              <Logo3DFallback size={24} className="mr-2" />
               ThinkPRD
             </button>
           )}

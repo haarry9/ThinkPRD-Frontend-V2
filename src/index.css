@@ -91,6 +91,25 @@ All colors MUST be HSL for consistency.
 }
 
 @layer components {
+  /* Typography overrides for dark, elegant markdown */
+  .prose-sleek {
+    @apply prose prose-invert max-w-none leading-relaxed;
+  }
+  .prose-sleek :where(h1,h2,h3,h4){
+    @apply font-semibold tracking-tight text-foreground;
+  }
+  .prose-sleek :where(h1){ @apply text-3xl md:text-4xl mt-0; }
+  .prose-sleek :where(h2){ @apply text-2xl md:text-3xl mt-8; }
+  .prose-sleek :where(h3){ @apply text-xl md:text-2xl mt-6; }
+  .prose-sleek :where(p,ul,ol){ @apply my-4 text-foreground/90; }
+  .prose-sleek :where(ul){ @apply list-disc pl-6 marker:text-accent; }
+  .prose-sleek :where(ol){ @apply list-decimal pl-6; }
+  .prose-sleek :where(a){ @apply text-primary underline-offset-4 hover:underline; }
+  .prose-sleek :where(code){ @apply px-1.5 py-0.5 rounded bg-muted text-foreground; }
+  .prose-sleek :where(pre){ @apply bg-muted/60 rounded-lg p-4 border border-border/40; }
+  .prose-sleek :where(blockquote){ @apply border-l-4 border-primary/40 pl-4 italic text-foreground/80; }
+  .prose-sleek :where(hr){ @apply my-8 border-border/50; }
+
   /* Glass Morphism */
   .glass {
     background: hsl(var(--glass-bg));
@@ -180,6 +199,18 @@ All colors MUST be HSL for consistency.
   
   .shadow-glass {
     box-shadow: var(--shadow-glass);
+  }
+  
+  /* Chat Message Utilities */
+  .chat-message-content {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  
+  .chat-message-container {
+    max-width: 100%;
+    overflow: hidden;
   }
   
   /* Animation Utilities */

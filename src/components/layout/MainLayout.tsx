@@ -39,8 +39,8 @@ export function MainLayout({ children }: MainLayoutProps) {
       {/* Main Content */}
       <div className="relative z-10">
         <SidebarProvider
-          defaultOpen={!sidebarCollapsed}
-          onOpenChange={setSidebarCollapsed}
+          open={!sidebarCollapsed}
+          onOpenChange={(open) => setSidebarCollapsed(!open)}
         >
           <div className="flex min-h-screen w-full">
             {/* Sidebar - only show on Home and Projects */}
@@ -49,7 +49,7 @@ export function MainLayout({ children }: MainLayoutProps) {
             {/* Main area */}
             <div className="flex-1 flex flex-col">
               {/* Header */}
-              <Header showWorkspaceDropdown={showWorkspaceDropdown} />
+              <Header showWorkspaceDropdown={showWorkspaceDropdown} sidebarCollapsed={sidebarCollapsed} />
               
               {/* Sidebar trigger for mobile when sidebar is hidden */}
               {showSidebar && !isHome && (
